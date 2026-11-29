@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Send, Search, Zap, MessageSquare, Lock } from 'lucide-react';
 import { getWorkMode, workModeLabel, workModes } from '../data/serviceApproach';
+import { CONTACT_EMAIL } from '../data/contact';
 
 const INQUIRY_TYPES = {
   ko: [
@@ -39,10 +40,10 @@ const INQUIRY_TYPES = {
 
 const FORM_COPY = {
   ko: {
-    typeHeading: '문의 유형', company: '업체명', companyPlaceholder: '예: Goodman Bakery', name: '담당자 이름', namePlaceholder: '이름을 입력해 주세요', phone: '연락처', phonePlaceholder: '연락 가능한 번호', businessType: '업종 / 지역', businessTypePlaceholder: '예: 카페 / 시드니 스트라스필드', website: '홈페이지 주소', google: 'Google Business Profile 링크', products: '주요 제품 / 서비스', productsPlaceholder: '예: 대표 상품, 주력 서비스, 패키지', customers: '주요 타겟 고객', customersPlaceholder: '예: 30대 여성, 로컬 고객, B2B 담당자', competitors: '경쟁사 URL', competitorsPlaceholder: '최대 3개까지 입력 가능', focus: '분석 중점 영역', focusPlaceholder: '예: SEO, 전환율, 콘텐츠, 시장 포지셔닝', stage: '사업 단계', stagePlaceholder: '예: 초기 스타트업, 성장 중, 안정기, 리브랜딩 준비', submitting: '전송 중...', success: (label) => `${label}이 접수되었습니다. 확인 후 연락드리겠습니다.`, fallback: '자동 접수가 안 되어 이메일로 이어집니다.', mailLabels: ['문의 유형', '업체명', '담당자', '연락처', '업종/지역', '홈페이지', 'Google Business Profile'], reportLabels: ['주요 제품/서비스', '주요 타겟 고객', '경쟁사 URL', '분석 중점 영역', '사업 단계'],
+    typeHeading: '문의 유형', company: '업체명', companyPlaceholder: '예: Goodman Bakery', name: '담당자 이름', namePlaceholder: '이름을 입력해 주세요', phone: '연락처', phonePlaceholder: '연락 가능한 번호', businessType: '업종 / 지역', businessTypePlaceholder: '예: 카페 / 브리즈번 노스레이크스', website: '홈페이지 주소', google: 'Google Business Profile 링크', products: '주요 제품 / 서비스', productsPlaceholder: '예: 대표 상품, 주력 서비스, 패키지', customers: '주요 타겟 고객', customersPlaceholder: '예: 30대 여성, 로컬 고객, B2B 담당자', competitors: '경쟁사 URL', competitorsPlaceholder: '최대 3개까지 입력 가능', focus: '분석 중점 영역', focusPlaceholder: '예: SEO, 전환율, 콘텐츠, 시장 포지셔닝', stage: '사업 단계', stagePlaceholder: '예: 초기 스타트업, 성장 중, 안정기, 리브랜딩 준비', submitting: '전송 중...', success: (label) => `${label}이 접수되었습니다. 확인 후 연락드리겠습니다.`, fallback: '자동 접수가 안 되어 이메일로 이어집니다.', mailLabels: ['문의 유형', '업체명', '담당자', '연락처', '업종/지역', '홈페이지', 'Google Business Profile'], reportLabels: ['주요 제품/서비스', '주요 타겟 고객', '경쟁사 URL', '분석 중점 영역', '사업 단계'],
   },
   en: {
-    typeHeading: 'Enquiry Type', company: 'Business Name', companyPlaceholder: 'For example: Goodman Bakery', name: 'Contact Name', namePlaceholder: 'Enter your name', phone: 'Phone Number', phonePlaceholder: 'Best number to reach you', businessType: 'Industry / Location', businessTypePlaceholder: 'For example: Cafe / Strathfield, Sydney', website: 'Website URL', google: 'Google Business Profile URL', products: 'Main Products / Services', productsPlaceholder: 'For example: key services, products or packages', customers: 'Target Customers', customersPlaceholder: 'For example: local families, homeowners or B2B teams', competitors: 'Competitor URLs', competitorsPlaceholder: 'Up to 3 URLs', focus: 'Analysis Focus', focusPlaceholder: 'For example: SEO, conversions, content or positioning', stage: 'Business Stage', stagePlaceholder: 'For example: new, growing, established or rebranding', submitting: 'Sending...', success: (label) => `Your ${label.toLowerCase()} has been received. We will review it and get back to you as soon as possible.`, fallback: 'The form could not be submitted automatically. Opening your email app instead.', mailLabels: ['Enquiry type', 'Business name', 'Contact name', 'Phone', 'Industry / location', 'Website', 'Google Business Profile'], reportLabels: ['Main products / services', 'Target customers', 'Competitor URLs', 'Analysis focus', 'Business stage'],
+    typeHeading: 'Enquiry Type', company: 'Business Name', companyPlaceholder: 'For example: Goodman Bakery', name: 'Contact Name', namePlaceholder: 'Enter your name', phone: 'Phone Number', phonePlaceholder: 'Best number to reach you', businessType: 'Industry / Location', businessTypePlaceholder: 'For example: Cafe / North Lakes, Brisbane', website: 'Website URL', google: 'Google Business Profile URL', products: 'Main Products / Services', productsPlaceholder: 'For example: key services, products or packages', customers: 'Target Customers', customersPlaceholder: 'For example: local families, homeowners or B2B teams', competitors: 'Competitor URLs', competitorsPlaceholder: 'Up to 3 URLs', focus: 'Analysis Focus', focusPlaceholder: 'For example: SEO, conversions, content or positioning', stage: 'Business Stage', stagePlaceholder: 'For example: new, growing, established or rebranding', submitting: 'Sending...', success: (label) => `Your ${label.toLowerCase()} has been received. We will review it and get back to you as soon as possible.`, fallback: 'The form could not be submitted automatically. Opening your email app instead.', mailLabels: ['Enquiry type', 'Business name', 'Contact name', 'Phone', 'Industry / location', 'Website', 'Google Business Profile'], reportLabels: ['Main products / services', 'Target customers', 'Competitor URLs', 'Analysis focus', 'Business stage'],
   },
 };
 
@@ -128,7 +129,7 @@ const buildMailtoLink = ({
     message || '-',
   ].join('\n');
 
-  return `mailto:goodmanseo.sydney@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
 const ContactForm = ({

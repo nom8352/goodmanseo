@@ -1,5 +1,6 @@
 import React from 'react';
 import Seo from '../components/Seo';
+import { CONTACT_EMAIL } from '../data/contact';
 
 const Privacy = () => {
   return (
@@ -77,7 +78,7 @@ const Privacy = () => {
             </p>
             <div className="bg-[#f7f2ec] border border-[#ded8cf] rounded-[0.7rem] p-4 mt-3 text-sm">
               <p><strong>책임자:</strong> GoodmanSEO 개인정보 보호 담당자</p>
-              <p className="mt-1"><strong>이메일:</strong> <a href="mailto:goodmanseo.sydney@gmail.com" className="text-[#102133] font-bold">goodmanseo.sydney@gmail.com</a></p>
+              <p className="mt-1"><strong>이메일:</strong> <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#102133] font-bold">{CONTACT_EMAIL}</a></p>
             </div>
           </section>
 

@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from './contact.js';
+
 export const siteName = 'Goodman SEO';
 export const siteUrl = 'https://goodmanseo.com';
 export const defaultSeoImage = `${siteUrl}/og-image.png`;
@@ -22,7 +24,7 @@ export const organizationJsonLd = {
   image: defaultSeoImage,
   areaServed: 'Australia',
   telephone: '0434-920-114',
-  email: 'goodmanseo.sydney@gmail.com',
+  email: CONTACT_EMAIL,
   contactPoint: [
     {
       '@type': 'ContactPoint',

@@ -38,6 +38,6 @@ if (quoteForm) {
     const body = encodeURIComponent(
       `Name: ${data.get('name') || ''}\nEmail: ${data.get('email') || ''}\nPhone: ${data.get('phone') || ''}\nEvent date: ${data.get('date') || ''}\nGuests: ${data.get('guests') || ''}\nMessage: ${data.get('message') || ''}`
     );
-    window.location.href = `mailto:goodmanseo.sydney@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:goodmanseo.brisbane@gmail.com?subject=${subject}&body=${body}`;
   });
 }

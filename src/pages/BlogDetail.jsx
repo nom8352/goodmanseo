@@ -258,7 +258,7 @@ const BlogDetail = () => {
         path={`/blog/${post.id}`}
         image={`https://goodmanseo.com${post.image}`}
         imageAlt={post.imageAlt}
-        keywords={post.keywords || ['호주 홈페이지 제작', '시드니 홈페이지 제작', post.category, post.title, '구글 비즈니스 세팅']}
+        keywords={post.keywords || ['호주 홈페이지 제작', '브리즈번 홈페이지 제작', post.category, post.title, '구글 비즈니스 세팅']}
         type="article"
         jsonLd={{
           '@context': 'https://schema.org',

@@ -52,6 +52,6 @@ if (form) {
       "Property suburb: " + (data.get("suburb") || ""),
       "Message: " + (data.get("message") || "")
     ].join("\n"));
-    window.location.href = "mailto:goodmanseo.sydney@gmail.com?subject=" + subject + "&body=" + body;
+    window.location.href = "mailto:goodmanseo.brisbane@gmail.com?subject=" + subject + "&body=" + body;
   });
 }

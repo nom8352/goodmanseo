@@ -5,6 +5,7 @@ import { motion as Motion } from 'framer-motion';
 import ContactForm from '../components/ContactForm';
 import Seo from '../components/Seo';
 import { getWorkMode } from '../data/serviceApproach';
+import { CONTACT_SERVICE_AREA } from '../data/contact';
 
 const CONTACT_CONTENT = {
   ko: {
@@ -69,6 +70,7 @@ const Contact = ({ locale = 'ko' }) => {
             <p className="section-copy mt-5 max-w-xl text-[0.98rem] text-[#44515d] font-medium leading-[1.7]">
               {content.description}
             </p>
+            <p className="mt-3 text-sm text-[#44515d]">{CONTACT_SERVICE_AREA[locale]}</p>
           </Motion.div>
 
           {/* 우측 폼 카드 영역 */}

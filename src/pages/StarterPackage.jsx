@@ -68,7 +68,7 @@ const StarterPackage = () => {
         title="홈페이지 제작"
         description="Goodman SEO의 기본 홈페이지 안내 페이지입니다. Google Business Profile 연결 확인, 홈페이지 방문 확인 연결, 3개월 안심 유지보수가 포함됩니다."
         path="/starter-package"
-        keywords={['호주 홈페이지 제작', '시드니 홈페이지 제작', '호주 비즈니스 홈페이지', '구글 지도 등록 포함 홈페이지', '호주 홈페이지 상담']}
+        keywords={['호주 홈페이지 제작', '브리즈번 홈페이지 제작', '호주 비즈니스 홈페이지', '구글 지도 등록 포함 홈페이지', '호주 홈페이지 상담']}
       />
       <div className="container">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">

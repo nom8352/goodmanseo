@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, Facebook, Youtube, Mail, ArrowUpRight } from 'lucide-react';
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from '../data/contact';
+import { CONTACT_EMAIL, CONTACT_SERVICE_AREA, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from '../data/contact';
 
 const FOOTER_CONTENT = {
   ko: {
@@ -131,9 +131,10 @@ const Footer = ({ locale = 'ko' }) => {
           <div className="footer-contact col-span-2 flex flex-col items-start lg:col-span-1">
             <h4 className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#d9e2ea] md:mb-4 md:text-[0.72rem]">{content.contactHeading}</h4>
             <ul className="flex w-full flex-col items-start gap-3 text-[0.78rem] font-normal text-[#aebbc7] md:gap-4 md:text-[0.82rem]">
+              <li>{CONTACT_SERVICE_AREA[locale]}</li>
               <li className="flex min-w-0 items-center gap-3">
                 <Mail size={14} className="shrink-0 text-[#8fa0af]" />
-                <a href="mailto:goodmanseo.sydney@gmail.com" className="break-all text-[#aebbc7] transition hover:text-[#eef3f7]">goodmanseo.sydney@gmail.com</a>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="break-all text-[#aebbc7] transition hover:text-[#eef3f7]">{CONTACT_EMAIL}</a>
               </li>
               <li>
                 <Link to={content.contactPath} className="inline-flex min-h-9 items-center justify-center gap-2 rounded-[0.2rem] border border-[#405467] bg-white/[0.04] px-3.5 text-[0.76rem] font-semibold text-[#d9e2ea] transition hover:border-[#657789] hover:bg-white/[0.08] hover:text-[#eef3f7]">
