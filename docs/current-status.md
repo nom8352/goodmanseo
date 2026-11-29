@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-29
 
+- Release approved 2026-11-29: agency-led KO/EN home with three concise services, anonymised historical Search Console chart and separately dated local ranking check, twelve samples and free-check CTAs. Practical exercises remain under AI coaching. Portrait, prices and enquiry routing unchanged. See PRODUCT.md for current positioning.
+
 - Public contact policy: use goodmanseo.brisbane@gmail.com for displayed email addresses, direct mailto links, manual fallback, sample-site contact links and organisation metadata. Keep both FormSubmit routes on goodmanseo.sydney@gmail.com for automatic enquiries. Public base: North Lakes, Brisbane; online consultations Australia-wide. Preserve actual Sydney examples, article references and URLs.
 
 - Coaching-led publication COMPLETE: code commit `b0603feddb7569ba4019ab6d7e417272ba094358` pushed to GitHub main. GitHub Actions run `45031637904` and Cloudflare Pages deployment `e32747b6-9abc-4c08-a40b-287104432614` succeeded. Public goodmanseo.com serves `index-DOs_rGKx.js` with the exact approved hero. Home, coaching, pricing, contact and English home checked at 1440px and 390px: HTTP 200, no horizontal overflow, broken images or page errors. Twelve samples retained; primary hero CTA selects coaching mode. No real inquiry sent. Public screenshot: `F:/Antigravity/goodmanseo/output/playwright/coaching-live-mobile.png`. Earlier pending and preview-only status below is historical and superseded.

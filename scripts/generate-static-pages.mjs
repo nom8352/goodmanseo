@@ -122,7 +122,7 @@ const baseRoutePages = [
     route: '/ai-business',
     title: 'AI 실전 코칭 | Goodman SEO',
     description:
-      '홈페이지, 구글 검색, 광고와 반복 업무를 내 사업에 직접 적용하는 AI 실전 코칭. 필요한 기본기를 배우고 함께 실습하며, 어려운 부분은 제작·설정 지원을 상담하세요.',
+      '고객 응대, 견적 작성, 홈페이지와 구글 검색 관리를 내 사업에 직접 적용하는 AI 실전 코칭. 필요한 기본기를 배우고 함께 실습하며, 어려운 부분은 제작·설정 지원을 상담하세요.',
     canonical: canonicalForRoute('/ai-business'),
     type: 'website',
     keywords:
@@ -132,7 +132,7 @@ const baseRoutePages = [
       createServiceJsonLd({
         name: 'Goodman SEO AI 실전 코칭',
         description:
-          '내 사업의 실제 과제로 AI 활용과 홈페이지·검색·광고·반복 업무를 배우는 실전 코칭입니다.',
+          '내 사업의 실제 과제로 고객 응대·견적 작성·홈페이지·검색 관리를 배우는 실전 코칭입니다.',
         path: '/ai-business',
         serviceType: 'AI mentoring and business automation service',
       }),

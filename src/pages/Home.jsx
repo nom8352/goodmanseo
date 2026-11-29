@@ -3,17 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Search,
-  MessageSquare,
+  MapPin,
   Monitor,
-  Cpu,
-  ClipboardCheck,
-  Bot,
-  PlayCircle
 } from 'lucide-react';
 import { motion as Motion } from 'framer-motion';
 import Seo from '../components/Seo';
+import HomeSearchCase from '../components/HomeSearchCase';
 import { organizationJsonLd, websiteJsonLd } from '../data/siteSeo';
-import WorkWays from '../components/WorkWays';
 import { approachSeo } from '../data/serviceApproach';
 import heroConsultant from '../../img/home-hero-consultant.png';
 
@@ -36,33 +32,15 @@ const HeroWorkVisual = ({ locale }) => (
   />
 );
 
-const problemsKo = [
-  { num: '01', title: 'AI, 어디부터 시작할까요?', desc: '도구보다 내 사업에 필요한 일부터 정하고 싶어요.' },
-  { num: '02', title: '직접 만들고 수정하고 싶어요', desc: '홈페이지와 콘텐츠를 스스로 다루는 법을 배우고 싶어요.' },
-  { num: '03', title: '혼자 하다가 막혔어요', desc: '방향이 맞는지, 무엇을 고칠지 함께 확인하고 싶어요.' },
-  { num: '04', title: '배울 시간이 부족해요', desc: '본업에 집중하고 제작과 설정은 맡기고 싶어요.' },
-  { num: '05', title: '어려운 부분만 맡길 수 있나요?', desc: '할 수 있는 일은 직접 하고 필요한 부분만 도움받고 싶어요.' },
-  { num: '06', title: '만든 뒤 운영도 고민이에요', desc: '기본 수정 방법을 배우거나 관리 지원을 받고 싶어요.' },
-];
-const problemsEn = [
-  { num: '01', title: 'Where should I start with AI?', desc: 'Choose a useful business task before choosing the tools.' },
-  { num: '02', title: 'I want to build and edit it myself', desc: 'Learn to manage your website and content.' },
-  { num: '03', title: 'I am stuck doing it alone', desc: 'Get direction and feedback on your work.' },
-  { num: '04', title: 'I do not have time to learn', desc: 'Focus on your business and delegate the setup.' },
-  { num: '05', title: 'Can I delegate just one part?', desc: 'Do what you can and get help where you need it.' },
-  { num: '06', title: 'What happens after launch?', desc: 'Learn basic updates or discuss ongoing care.' },
-];
 const servicesKo = [
-  { icon: Monitor, title: '홈페이지', desc: 'AI로 제작·수정을 배우거나, 필요한 홈페이지 제작을 맡깁니다.' },
-  { icon: Search, title: '구글 검색·SEO', desc: '검색 기본기를 익히고 적용하거나, 프로필·페이지 설정을 맡깁니다.' },
-  { icon: MessageSquare, title: '광고·콘텐츠', desc: '페이스북 광고 소재·설정을 함께 살펴보거나 대행 범위를 상담합니다.' },
-  { icon: Cpu, title: 'AI·반복 업무', desc: '고객 안내·리뷰 답변·자료 정리에 AI를 활용하는 방법을 익힙니다.' },
+  { icon: Search, title: '구글 검색', desc: '서비스와 지역에 맞춰 페이지 제목과 본문을 다듬습니다.' },
+  { icon: MapPin, title: '구글 지도', desc: '업체 정보를 정리하고 지도에서 홈페이지로 연결합니다.' },
+  { icon: Monitor, title: '홈페이지 문의', desc: '휴대폰에서 바로 전화하거나 견적을 요청할 수 있게 만듭니다.' },
 ];
 const servicesEn = [
-  { icon: Monitor, title: 'Websites', desc: 'Learn to build and edit with AI, or have your website made for you.' },
-  { icon: Search, title: 'Google & SEO', desc: 'Learn search basics or delegate profile and on-page setup.' },
-  { icon: MessageSquare, title: 'Ads & content', desc: 'Work on Facebook ad creative and settings, or discuss managed support.' },
-  { icon: Cpu, title: 'AI & routine tasks', desc: 'Use AI for customer messages, review replies and organising information.' },
+  { icon: Search, title: 'Google Search', desc: 'We tailor page titles and copy to your services and locations.' },
+  { icon: MapPin, title: 'Google Maps', desc: 'We update your listing and link it to your website.' },
+  { icon: Monitor, title: 'Website enquiries', desc: 'We make it easy to call or request a quote on mobile.' },
 ];
 
 const sampleSitesKo = [
@@ -146,71 +124,41 @@ const sampleTitlesEn = [
 const HOME_CONTENT = {
   ko: {
     headlines: [
-      { text: '내 사업의 홈페이지와 마케팅,', highlight: 'AI로 직접 해보세요.' },
+      { text: 'SEO 없이 홈페이지만 만들어주는 업체는 많습니다.', highlight: '저희는 구글 상위노출 + 구글비즈니스 프로필까지 실제로 작동하게 만듭니다.' },
     ],
-    seoKeywords: ['AI 실전 코칭', 'AI 도입', '홈페이지 제작', '구글 SEO', '온라인 마케팅'],
-    heroCopy: <>무엇부터 시작할지 막막하다면 굳맨과 함께하세요.<br />필요한 기본기를 배우고, 내 사업에 적용하고, 직접 운영하는 방법까지 익힙니다.</>,
-    primaryCta: 'AI 실전 코칭 상담하기',
-    secondaryCta: '함께 할 수 있는 일 보기',
-    contactPath: '/contact?type=ai-mentoring&mode=coach',
-    pricingPath: '/#services',
-    issuesLabel: 'Common Issues',
-    issuesTitle: '혹시 이런 문제로 고민하고 계신가요?',
-    solutionsLabel: 'Our Solutions',
-    solutionsTitle: '어떤 일을 함께 할까요?',
-    solutionsCopy: '홈페이지·검색·광고·반복 업무 중 지금 필요한 일부터 선택하세요. 배우기, 코칭, 대행의 범위는 상담에서 정합니다.',
-    courseLabel: '굳팀장 AI 실무 강의',
-    courseTitle: 'Codex로 콘텐츠와 반복업무를 직접 정리하고 싶다면',
-    courseCopy: '홈페이지 문구, 고객문의, 반복 안내문에 바로 쓰는 AI 활용법을 사장님 눈높이에 맞춰 정리한 비개발자용 실무 강의입니다.',
-    courseCta: '강의 보기',
-    reportLabel: 'AI 비즈니스 리포트',
-    reportTitle: '무엇을 먼저 고칠지 30일·90일 실행 순서로 확인하세요',
-    reportCopy: '업종, 지역, 경쟁사와 실제 홈페이지를 기준으로 SEO, 구글 노출, 전환 흐름을 함께 분석합니다.',
-    reportPrice: '런칭 특별가 AUD 249',
-    reportCta: '비즈니스 리포트 보기',
-    reportPath: '/ai-report',
+    seoKeywords: ['호주 홈페이지 제작', '브리즈번 SEO', '구글 비즈니스 프로필'],
+    heroCopy: <>고객이 검색하는 서비스와 지역을 기준으로 홈페이지를 만들고, 구글 지도에 표시되는 업체 정보를 연결합니다. 휴대폰에서 전화 버튼과 문의 폼이 제대로 작동하는지도 확인합니다.</>,
+    primaryCta: '무료 점검 신청하기',
+    secondaryCta: '홈페이지 제작 예시 보기',
+    contactPath: '/contact?type=free-check',
+    pricingPath: '/#samples',
+    solutionsTitle: '검색에서 문의까지',
     samplesLabel: 'Sample Websites',
-    samplesTitle: '어떤 홈페이지를 만들 수 있을까요?',
-    samplesCopy: '청소, 음식점, 스튜디오, 수리, 전문 서비스처럼 호주 로컬 비즈니스에 맞춘 홈페이지 예시입니다. 내 업종에 가까운 형태를 먼저 확인해보세요.',
+    samplesTitle: '내 업종의 고객은 어떤 버튼을 누를까요?',
+    samplesCopy: '청소 업체에서는 견적 요청을, 카페에서는 메뉴 보기를 눌러보세요. 아래 12곳은 고객이 원하는 정보를 어떻게 찾는지 직접 살펴볼 수 있는 제작 예시입니다.',
     sampleCta: '보기',
     sampleAlt: (title) => `${title} 샘플 홈페이지 미리보기`,
-    sampleFooter: '마음에 드는 예시와 함께, 직접 배우고 싶은지 제작을 맡기고 싶은지 알려주세요.',
-    problems: problemsKo,
+    sampleFooter: '내 업체는 어디부터 고치면 될까요? 홈페이지나 구글 지도 링크를 보내주시면 검색 기본 설정, 업체 정보, 모바일 문의 경로를 먼저 살펴봅니다. 아직 홈페이지가 없다면 업종과 서비스 지역만 알려주세요.',
     services: servicesKo,
     sampleSites: sampleSitesKo,
   },
   en: {
     headlines: [
-      { text: 'Your website and marketing.', highlight: 'Learn to do it with AI.' },
+      { text: 'Website design,', highlight: 'Google Search and Maps.' },
     ],
-    seoKeywords: ['AI coaching', 'small business AI', 'website design Australia', 'Google SEO', 'online marketing'],
-    heroCopy: <>Not sure where to start? Work with GoodmanSEO to learn the basics, apply them to your business and learn to manage the work yourself.</>,
-    primaryCta: 'Enquire about AI coaching',
-    secondaryCta: 'Explore what we can work on',
-    contactPath: '/en/contact?type=ai-mentoring&mode=coach',
-    pricingPath: '/en#services',
-    issuesLabel: 'Common Issues',
-    issuesTitle: 'Do any of these problems sound familiar?',
-    solutionsLabel: 'Our Solutions',
-    solutionsTitle: 'What would you like to work on?',
-    solutionsCopy: 'Start with a website, search, ads or a routine task. We agree what you will do and where we will help.',
-    courseLabel: 'Practical AI Training',
-    courseTitle: 'Want to organise content and repeat tasks with Codex?',
-    courseCopy: 'A practical, non-technical course for using AI with website copy, customer enquiries and repeat business messages.',
-    courseCta: 'View Course (Korean)',
-    reportLabel: 'AI Business Report',
-    reportTitle: 'See what to fix first with a 30/90-day action roadmap',
-    reportCopy: 'We review your industry, location, competitors and actual website across SEO, Google visibility and conversion flow.',
-    reportPrice: 'Launch price AUD 249',
-    reportCta: 'View AI Business Report',
-    reportPath: '/en/ai-report',
+    seoKeywords: ['website design Brisbane', 'on-page SEO', 'Google Business Profile'],
+    heroCopy: <>We build your website, set up on-page SEO and connect your Google Business Profile so customers can find your services and get in touch.</>,
+    primaryCta: 'Request a free check',
+    secondaryCta: 'See example websites',
+    contactPath: '/en/contact?type=free-check',
+    pricingPath: '/en#samples',
+    solutionsTitle: 'From search to enquiry',
     samplesLabel: 'Sample Websites',
-    samplesTitle: 'Websites for Australian local businesses',
-    samplesCopy: 'Explore practical website examples for cleaning, hospitality, studios, repairs and professional services. Start with the example closest to your business.',
+    samplesTitle: 'What would your next customer click?',
+    samplesCopy: 'Request a quote on the cleaning demo or open the menu on the cafe demo. These twelve example sites let you try the customer journey for yourself.',
     sampleCta: 'View',
     sampleAlt: (title) => `${title} sample website preview`,
-    sampleFooter: 'Found an example you like? Tell us whether you want to learn, work together or delegate the build.',
-    problems: problemsEn,
+    sampleFooter: 'Send your website or Maps link for a first look at search basics, listing details and the mobile enquiry path. No site yet? Tell us what you do and where you work.',
     services: servicesEn,
     sampleSites: sampleSitesKo.map((site, index) => ({ ...site, title: sampleTitlesEn[index] })),
   },
@@ -247,8 +195,8 @@ const Home = ({ locale = 'ko' }) => {
               transition={{ duration: 0.75, ease }}
               className="flex flex-col text-left lg:pt-14"
             >
-              <p className="mb-4 text-sm font-semibold text-[#44515d]">{locale === 'en' ? 'AI adoption and practical coaching for small businesses' : '소상공인·1인 사업자를 위한 AI 도입과 실전 코칭'}</p>
-              <h1 className="font-sans text-[clamp(1.9rem,3.5vw,3.1rem)] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#102133]">
+              <p className="mb-4 text-sm font-semibold text-[#44515d]">{locale === 'en' ? 'Website design & local SEO for Australian businesses' : '호주 로컬 비즈니스를 위한 굳맨 SEO'}</p>
+              <h1 className={`font-sans font-extrabold leading-[1.25] tracking-[-0.03em] text-[#102133] ${locale === 'ko' ? 'break-keep text-balance text-[clamp(1.55rem,2.8vw,2.55rem)]' : 'text-[clamp(1.9rem,3.5vw,3.1rem)]'}`}>
                 <span className="block">{headlines[0].text}</span>
                 <span className="mt-2 block">{headlines[0].highlight}</span>
               </h1>
@@ -272,48 +220,16 @@ const Home = ({ locale = 'ko' }) => {
         </div>
       </section>
 
-      <WorkWays locale={locale} />
-
-      {/* 2. Problem Section (6대 고민 라인 그리드) */}
-      <section className="max-w-none py-12 md:py-14 lg:py-16 border-t border-[#e7e0d8] bg-white">
-        <div className="container px-6 text-center">
-          <div className="max-w-3xl mx-auto mb-7 md:mb-10">
-            <span className="font-serif italic text-[#5f6872] text-[0.82rem]">{content.issuesLabel}</span>
-            <h2 className="mt-2.5 font-sans text-[clamp(1.45rem,2.05vw,2.15rem)] font-extrabold leading-[1.18] tracking-[-0.03em] text-[var(--text-main)]">
-              {content.issuesTitle}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-2 md:gap-x-8 md:gap-y-8 lg:grid-cols-3">
-            {content.problems.map((prob, i) => (
-              <Motion.div
-                key={prob.num}
-                {...fadeUp(i * 0.08, 24)}
-                className="pt-4 border-t border-[var(--glass-border)] flex flex-col"
-              >
-                <span className="font-serif italic text-xl md:text-2xl lg:text-3xl text-[#102133]/20 mb-2">{prob.num}</span>
-                <h3 className="text-[0.82rem] md:text-sm font-bold tracking-[-0.02em] text-[var(--text-main)]">{prob.title}</h3>
-                <p className="mt-1.5 text-[0.68rem] md:text-[0.76rem] leading-relaxed text-[var(--text-muted)]">{prob.desc}</p>
-              </Motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 3. Service Section */}
       <section id="services" className="max-w-none scroll-mt-20 bg-[#102133] px-0 pt-12 pb-5 md:pt-14 md:pb-6 lg:pt-16 lg:pb-7">
         <div className="container px-6 text-center">
           <div className="max-w-3xl mx-auto mb-7 md:mb-8">
-            <span className="font-serif italic text-[#aab5bd] text-[0.82rem]">{content.solutionsLabel}</span>
             <h2 className="mt-2.5 font-sans text-[clamp(1.45rem,2.05vw,2.15rem)] font-extrabold leading-[1.18] tracking-[-0.03em] text-[#eef3f7]">
               {content.solutionsTitle}
             </h2>
-            <p className="mt-3 text-[0.78rem] md:text-[0.86rem] leading-relaxed text-[#aeb8c1]">
-              {content.solutionsCopy}
-            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-3.5 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-3 md:gap-3.5">
             {content.services.map((svc, i) => {
               const Icon = svc.icon;
               return (
@@ -336,66 +252,9 @@ const Home = ({ locale = 'ko' }) => {
         </div>
       </section>
 
-      {/* AI Business Report Bridge */}
-      <section className="max-w-none bg-[#102133] px-0 pt-0 pb-3 md:pb-4">
-        <div className="container px-6">
-          <Motion.div {...fadeUp(0.06)} className="grid gap-5 rounded-[0.45rem] border border-white/10 bg-white/[0.07] p-5 md:grid-cols-[0.9fr_1.1fr_auto] md:items-center md:p-6">
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[0.35rem] bg-[#f7f2ec] text-[#102133]">
-                <ClipboardCheck size={22} />
-              </span>
-              <div>
-                <p className="text-[0.72rem] font-bold text-[#d7b77d]">{content.reportLabel}</p>
-                <h2 className="mt-1 text-[clamp(1.05rem,1.6vw,1.4rem)] font-extrabold leading-tight tracking-[-0.03em] text-[#eef3f7]">{content.reportTitle}</h2>
-              </div>
-            </div>
-            <div>
-              <p className="text-[0.76rem] leading-relaxed text-[#aeb8c1]">{content.reportCopy}</p>
-              <p className="mt-2 text-xs font-black text-[#d7b77d]">{content.reportPrice}</p>
-            </div>
-            <Link to={content.reportPath} className="inline-flex items-center justify-center gap-2 rounded-[0.25rem] bg-[#f7f2ec] px-5 py-3 text-[0.76rem] font-extrabold text-[#102133] transition hover:bg-white">
-              {content.reportCta}
-              <ArrowRight size={15} />
-            </Link>
-          </Motion.div>
-        </div>
-      </section>
+      <HomeSearchCase locale={locale} />
 
-      {/* AI Course Bridge Section */}
-      <section className="max-w-none bg-[#102133] px-0 pt-0 pb-10 md:pb-12">
-        <div className="container px-6">
-          <Motion.div
-            {...fadeUp(0.08)}
-            className="grid gap-5 rounded-[0.45rem] bg-[#f7f2ec] p-5 md:grid-cols-[0.9fr_1.1fr_auto] md:items-center md:p-6"
-          >
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[0.35rem] bg-white text-[#102133]">
-                <Bot size={22} />
-              </span>
-              <div>
-                <p className="text-[0.76rem] font-bold text-[#63717c]">{content.courseLabel}</p>
-                <h2 className="mt-1 text-[clamp(1.05rem,1.6vw,1.45rem)] font-extrabold leading-tight tracking-[-0.03em] text-[#102133]">
-                  {content.courseTitle}
-                </h2>
-              </div>
-            </div>
-
-            <p className="text-[0.76rem] md:text-[0.82rem] leading-relaxed text-[#566471] md:max-w-xl">
-              {content.courseCopy}
-            </p>
-
-            <Link
-              to="/ai-course"
-              className="inline-flex items-center justify-center gap-2 rounded-[0.25rem] bg-[#102133] px-5 py-3 text-[0.76rem] font-extrabold text-white transition hover:bg-[#1b3145]"
-            >
-              <PlayCircle size={17} />
-              {content.courseCta}
-            </Link>
-          </Motion.div>
-        </div>
-      </section>
-
-      {/* 4. Sample Site Section */}
+      {/* Website examples, separate from the measured case above. */}
       <section id="samples" className="max-w-none bg-[#102133] px-0 py-12 md:py-14 lg:py-16">
         <div className="container px-6">
           <div className="mb-7 grid gap-4 md:mb-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
@@ -445,8 +304,8 @@ const Home = ({ locale = 'ko' }) => {
             <p className="text-[0.76rem] md:text-[0.82rem] leading-relaxed text-[#566471]">
               {content.sampleFooter}
             </p>
-            <Link to={locale === 'en' ? '/en/contact?type=general-inquiry' : '/contact?type=general-inquiry'} className="inline-flex items-center justify-center gap-2 rounded-[0.25rem] bg-[#102133] px-5 py-3 text-[0.76rem] font-extrabold text-white transition hover:bg-[#1b3145]">
-              {locale === 'en' ? 'Discuss your project' : '내 상황에 맞는 도움 문의하기'}
+            <Link to={content.contactPath} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-[0.25rem] bg-[#102133] px-5 py-3 text-[0.76rem] font-extrabold text-white transition hover:bg-[#1b3145]">
+              {content.primaryCta}
               <ArrowRight size={15} />
             </Link>
           </div>

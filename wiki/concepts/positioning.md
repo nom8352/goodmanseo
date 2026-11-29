@@ -1,8 +1,12 @@
 # Positioning
 
-Last updated: 2026-11-22
+Last updated: 2026-11-29
 
 ## Current Owner Decision
+
+- Homepage: lead with website design, on-page SEO and Google Maps listing connections. The benefit is a clear path from search to enquiry, not a rankings promise. Practical AI coursework belongs on the separate coaching page. Release approved 2026-11-29.
+
+## Historical decisions
 
 - decision: Coaching-led homepage with existing done-for-you services retained. Approved headline: "내 사업의 홈페이지와 마케팅, AI로 직접 해보세요." Three support modes: learn, coach, delegate.
 - reason: Customers may want to learn and operate with AI, or may lack the time or confidence and prefer delegation.

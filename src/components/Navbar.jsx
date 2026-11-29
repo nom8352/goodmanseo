@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const NAV_CONTENT = {
   ko: {
     homePath: '/',
-    meta: 'AI 코칭 · 홈페이지 · 마케팅',
+    meta: '홈페이지 제작 · 로컬 SEO',
     links: [
       { name: '홈', href: '/' },
       { name: '서비스 및 가격', href: '/pricing' },
@@ -24,7 +24,7 @@ const NAV_CONTENT = {
   },
   en: {
     homePath: '/en',
-    meta: 'AI COACHING · WEBSITES · MARKETING',
+    meta: 'WEB DESIGN · LOCAL SEO',
     links: [
       { name: 'Home', href: '/en' },
       { name: 'Services', href: '/en#services' },

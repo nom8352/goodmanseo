@@ -6,8 +6,8 @@ import { CONTACT_EMAIL, CONTACT_SERVICE_AREA, CONTACT_PHONE_DISPLAY, CONTACT_PHO
 const FOOTER_CONTENT = {
   ko: {
     homePath: '/',
-    meta: 'AI 코칭 · 홈페이지 · 마케팅',
-    description: <>AI로 직접 배우고, 함께 진행하고,<br />필요한 일은 맡길 수 있도록 돕습니다.</>,
+    meta: '홈페이지 제작 · 로컬 SEO',
+    description: <>구글 검색과 지도에서 홈페이지까지,<br />고객이 문의할 길을 만듭니다.</>,
     quickHeading: '빠른 메뉴',
     quickLinks: [
       ['홈', '/'],
@@ -31,8 +31,8 @@ const FOOTER_CONTENT = {
   },
   en: {
     homePath: '/en',
-    meta: 'AI COACHING · WEBSITES · MARKETING',
-    description: <>Learn with AI, work together,<br />or let us handle the agreed work.</>,
+    meta: 'WEB DESIGN · LOCAL SEO',
+    description: <>Local websites that connect Google Search<br />and Maps to customer enquiries.</>,
     quickHeading: 'Quick Links',
     quickLinks: [
       ['Home', '/en'],
@@ -45,7 +45,7 @@ const FOOTER_CONTENT = {
       ['Website Design', '/en#services'],
       ['Google Business Setup', '/en#services'],
       ['On-page SEO', '/en#services'],
-      ['AI Workflow Support', '/en#services'],
+      ['AI Coaching (Korean)', '/ai-business'],
       ['AI Business Report', '/en/ai-report'],
     ],
     contactHeading: 'Contact',

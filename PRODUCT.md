@@ -1,6 +1,10 @@
 # Product
 
-## Approved direction — coaching-led, with done-for-you support
+## Homepage direction — local website and SEO agency
+
+Lead with website production, on-page SEO and Google Business Profile as one customer journey from local discovery to enquiry. Keep practical AI work on the coaching page. Preserve the unframed portrait and real contact routing. The owner approved this version for publication on 2026-11-29.
+
+## Historical direction — coaching-led, with done-for-you support
 
 Publication of this implementation was approved by the owner on 2026-11-23. Check docs/current-status.md for the deployment outcome; the earlier preview-only wording below is historical.
 

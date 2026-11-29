@@ -1,6 +1,6 @@
 export const approachSeo = {
-  ko: { title: 'AI 실전 코칭 · 홈페이지 · 온라인 마케팅', description: '홈페이지와 온라인 마케팅, AI로 직접 배우거나 굳맨과 함께 진행하세요. 시간이 없거나 어렵다면 제작과 설정을 맡길 수도 있습니다.' },
-  en: { title: 'AI Coaching · Websites · Online Marketing', description: 'Learn to use AI for your website and marketing, work alongside GoodmanSEO, or have us handle the agreed work for you.' },
+  ko: { title: '홈페이지 제작 · 로컬 SEO · 구글 비즈니스 프로필', description: '브리즈번 노스레이크스 기반 굳맨은 호주 로컬 업체의 홈페이지를 제작·개선하고, 검색 기본 설정과 구글 지도 정보를 정리해 고객이 문의할 길을 만듭니다.' },
+  en: { title: 'Website Design · Local SEO · Google Business Profile', description: 'Based in North Lakes, Brisbane, we build websites for Australian businesses and connect on-page SEO, Google Maps and customer enquiries.' },
 };
 
 export const workModes = {
